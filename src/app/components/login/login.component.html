@@ -1,0 +1,12 @@
+<div class="container mt-5 text-center">
+  <h2>Iniciar sesión</h2>
+  <form (ngSubmit)="login()">
+    <div class="mb-3">
+      <input type="text" [(ngModel)]="username" name="username" placeholder="Usuario" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <input type="password" [(ngModel)]="password" name="password" placeholder="Contraseña" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Entrar</button>
+  </form>
+</div>

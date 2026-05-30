@@ -19,7 +19,6 @@ export class LoginComponent {
 
   async login() {
     await this.authService.login(this.username, this.password);
-    this.saleService.loadInitialSales();
     this.router.navigate(['/new-sale']);
   }
 }

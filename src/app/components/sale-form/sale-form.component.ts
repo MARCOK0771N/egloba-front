@@ -42,7 +42,6 @@ export class SaleFormComponent {
       next: () => {
         this.mensaje = 'Operación registrada correctamente.';
         this.saleService.loadInitialSales();
-        this.router.navigate(['/sales']);
       },
       error: (err: any) => {
         console.error('Error al registrar operación:', err);

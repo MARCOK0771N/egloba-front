@@ -1,36 +1,43 @@
 <div class="container mt-4">
-  <h2>Listado de Ventas</h2>
-
-  <table *ngIf="sales.length > 0" class="table table-striped mt-3">
-    <thead>
-    <tr>
-      <th>ID</th>
-      <th>Estatus</th>
-      <th>Referencia</th>
-      <th>Operación</th>
-      <th>Cliente</th>
-      <th>Acción</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr *ngFor="let sale of sales">
-      <td>{{ sale.id }}</td>
-      <td>{{ sale.estatus }}</td>
-      <td>{{ sale.referencia }}</td>
-      <td>{{ sale.operacion }}</td>
-      <td>{{ sale.cliente }}</td>
-      <td>
-        <button *ngIf="sale.estatus === 'Aprobada'"
-                (click)="cancelar(sale)"
-                class="btn btn-danger btn-sm">
-          Cancelar
-        </button>
-      </td>
-    </tr>
-    </tbody>
-  </table>
-
-  <div *ngIf="sales.length === 0" class="text-muted mt-3">
-    No hay ventas registradas.
+  <div class="d-flex justify-content-between align-items-center">
+    <h2>Listado de Operaciones</h2>
+    <button (click)="irAlRegistro()" class="btn btn-primary">
+      Registrar nueva venta
+    </button>
   </div>
+
+  <ng-container *ngIf="sales$ | async as sales">
+    <table *ngIf="sales.length > 0" class="table table-striped mt-3">
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Estatus</th>
+        <th>Referencia</th>
+        <th>Operación</th>
+        <th>Cliente</th>
+        <th>Acción</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let sale of sales">
+        <td>{{ sale.id }}</td>
+        <td>{{ sale.estatus }}</td>
+        <td>{{ sale.referencia }}</td>
+        <td>{{ sale.operacion }}</td>
+        <td>{{ sale.cliente }}</td>
+        <td>
+          <button *ngIf="sale.estatus === 'Aprobada'"
+                  (click)="cancelar(sale)"
+                  class="btn btn-danger btn-sm">
+            Cancelar
+          </button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="sales.length === 0" class="text-muted mt-3">
+      No hay ventas registradas.
+    </div>
+  </ng-container>
 </div>
